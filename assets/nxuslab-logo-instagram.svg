@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080">
+  <defs>
+    <radialGradient id="bg" cx="68%" cy="26%" r="90%">
+      <stop offset="0" stop-color="#151a32"/>
+      <stop offset=".46" stop-color="#0b0d16"/>
+      <stop offset="1" stop-color="#07080d"/>
+    </radialGradient>
+    <linearGradient id="blue" x1="220" y1="210" x2="860" y2="870">
+      <stop offset="0" stop-color="#a387ff"/>
+      <stop offset=".48" stop-color="#69a9ff"/>
+      <stop offset="1" stop-color="#57d4ff"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="25"/>
+    </filter>
+  </defs>
+
+  <rect width="1080" height="1080" rx="240" fill="url(#bg)"/>
+  <circle cx="540" cy="540" r="355" fill="none" stroke="#fff" stroke-opacity=".055" stroke-width="2"/>
+  <circle cx="540" cy="540" r="290" fill="none" stroke="#69a9ff" stroke-opacity=".07" stroke-width="2"/>
+
+  <g opacity=".22" filter="url(#glow)" fill="none" stroke="#69a9ff" stroke-width="48">
+    <path d="M300 750V330L540 540L780 330V750"/>
+    <path d="M300 330L540 540L780 750"/>
+  </g>
+
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="34">
+    <path d="M300 750V330L540 540L780 330V750" stroke="#f2f0ea"/>
+    <path d="M300 330L540 540L780 750" stroke="url(#blue)"/>
+  </g>
+  <circle cx="540" cy="540" r="30" fill="#f2f0ea"/>
+</svg>

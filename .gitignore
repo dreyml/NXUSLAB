@@ -1,0 +1,5 @@
+n8n-local/
+node-v22.23.1-win-x64.zip
+n8n-install.*.log
+_integration_review/
+.agents/
