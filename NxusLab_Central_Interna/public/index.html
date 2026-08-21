@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08090e">
+  <title>Central Nxuslab</title><meta name="description" content="Central operacional interna da Nxuslab">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/dashboard.css">
+</head>
+<body class="control-home">
+  <aside class="control-sidebar">
+    <a class="control-brand" href="/" aria-label="Central Nxuslab"><img src="/nxuslab-logo.svg" alt=""><span><strong>Nxuslab</strong><small>Control Center</small></span></a>
+    <nav class="control-nav" aria-label="Navegação principal">
+      <span class="nav-label">Workspace</span><a class="active" href="/"><span class="nav-icon">◈</span><span>Visão geral</span></a><a href="/values.html"><span class="nav-icon">R$</span><span>Valores</span></a><a href="/estoque.html"><span class="nav-icon">▦</span><span>Estoque</span></a><a href="/credentials.html"><span class="nav-icon">⌘</span><span>Dados de Acesso</span></a>
+    </nav>
+    <div class="sidebar-foot"><span class="pulse-dot"></span><span><strong>Sistema online</strong><small>Ambiente protegido</small></span><button class="logout-button" id="logout" type="button">Sair</button></div>
+  </aside>
+  <div class="control-shell">
+    <header class="control-topbar"><div><span class="breadcrumb">NXUSLAB / VISÃO GERAL</span><h1>Central operacional</h1></div><div class="operator-block"><span class="live-badge"><i></i> Online</span><span class="topbar-divider"></span><span class="date-block"><strong id="current-date">—</strong><small id="current-time">—</small></span></div></header>
+    <main class="dashboard-main">
+      <section class="nx-hero">
+        <div class="hero-copy">
+          <span class="section-kicker">NXUSLAB / OPERAÇÃO INTERNA</span>
+          <h2>Controle central.<br><em>Operação conectada.</em></h2>
+          <p>Três módulos essenciais, uma única visão da operação.</p>
+          <div class="hero-meta"><span><i></i> Sistema operacional</span><span>03 módulos ativos</span></div>
+        </div>
+        <div class="hero-network" aria-hidden="true">
+          <div class="network-ring ring-one"></div><div class="network-ring ring-two"></div>
+          <div class="network-core"><img src="/nxuslab-logo-dark.svg" alt=""></div>
+          <span class="network-node node-values">VALORES</span>
+          <span class="network-node node-stock">ESTOQUE</span>
+          <span class="network-node node-access">ACESSOS</span>
+        </div>
+      </section>
+      <section class="panel modules-panel">
+        <header class="panel-head"><div><small>ACESSO RÁPIDO</small><h3>Módulos ativos</h3></div><span>03 / 03</span></header>
+        <a class="control-module" href="/values.html"><span class="module-index">01</span><span class="module-symbol blue">R$</span><span class="module-copy"><small>REFERÊNCIA COMERCIAL</small><strong>Valores</strong><em>Produtos e serviços da operação Nxuslab.</em></span><span class="module-state"><i></i> Online</span><span class="module-arrow">↗</span></a>
+        <a class="control-module" href="/estoque.html"><span class="module-index">02</span><span class="module-symbol green">▦</span><span class="module-copy"><small>CONTROLE OPERACIONAL</small><strong>Estoque</strong><em>Peças, quantidades e histórico de movimentações.</em></span><span class="module-state"><i></i> Online</span><span class="module-arrow">↗</span></a>
+        <a class="control-module" href="/credentials.html"><span class="module-index">03</span><span class="module-symbol violet">⌘</span><span class="module-copy"><small>COFRE INTERNO</small><strong>Dados de Acesso</strong><em>Credenciais cifradas e protegidas por segunda autenticação.</em></span><span class="module-state protected"><i></i> Protegido</span><span class="module-arrow">↗</span></a>
+      </section>
+      <section class="panel security-panel">
+        <header class="panel-head"><div><small>ACESSO AO DISPOSITIVO</small><h3>Biometria e passkeys</h3></div><span>WEBAUTHN</span></header>
+        <div class="passkey-settings"><div><strong>Entre sem digitar a senha</strong><p>Cadastre a digital, o reconhecimento facial ou o PIN deste aparelho. A biometria nunca sai do dispositivo.</p><div id="passkey-list" class="passkey-list"></div><p class="passkey-message" id="passkey-message" role="status"></p></div><button class="primary" id="register-passkey" type="button">+ Cadastrar este aparelho</button></div>
+      </section>
+    </main>
+  </div>
+  <script src="/passkeys.js"></script><script>const renderClock=()=>{const now=new Date();document.querySelector('#current-date').textContent=now.toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'}).replace('.','');document.querySelector('#current-time').textContent=now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})};renderClock();setInterval(renderClock,30000);document.querySelector('#logout').addEventListener('click',async()=>{await fetch('/api/logout',{method:'POST'});location.replace('/login.html')});initPasskeySettings();</script>
+</body></html>

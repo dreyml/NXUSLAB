@@ -1,0 +1,9 @@
+data/
+*.db
+*.db-shm
+*.db-wal
+.env
+*.log
+backups/
+node_modules/
+.deploy/
