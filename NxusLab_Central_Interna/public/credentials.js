@@ -34,6 +34,13 @@ function openVaultUnlock(){
   setTimeout(()=>$("#vault-account-password").focus(),0);
 }
 
+async function initVaultPasskey(){
+  const button=$("#vault-passkey-unlock"),separator=$("#vault-passkey-separator");
+  if(!button||!window.PublicKeyCredential||!window.isSecureContext)return;
+  try{const status=await fetch("/api/passkeys/status").then(response=>response.json());if(!status.available)return;button.hidden=false;separator.hidden=false}catch{return}
+  button.onclick=async()=>{button.disabled=true;$("#vault-unlock-error").textContent="";try{await unlockVaultWithPasskey();unlockDialog.close();await load()}catch(error){$("#vault-unlock-error").textContent=passkeyError(error)}finally{button.disabled=false}};
+}
+
 async function initialize(){
   const status=await request("/api/vault/status");
   if(!status.configured){setVaultStatus(false,false);empty.textContent="O cofre ainda não foi configurado no servidor.";empty.classList.add("show");return}
@@ -89,4 +96,5 @@ tbody.onclick=event=>{const edit=Number(event.target.dataset.edit),reveal=Number
 $("#credential-form").onsubmit=async event=>{event.preventDefault();const id=$("#credential-id").value,payload={partner:$("#partner").value,service:$("#service").value,system:$("#system").value,username:$("#credential-username").value,password:$("#credential-password").value};try{await request(id?`/api/credentials/${id}`:"/api/credentials",{method:id?"PUT":"POST",body:JSON.stringify(payload)});dialog.close();await load()}catch(error){if(error.code!=="VAULT_LOCKED")alert(error.message)}};
 $("#delete-credential").onclick=async()=>{const id=$("#credential-id").value;if(id&&confirm("Excluir permanentemente esta credencial?")){try{await request(`/api/credentials/${id}`,{method:"DELETE",body:"{}"});dialog.close();await load()}catch(error){if(error.code!=="VAULT_LOCKED")alert(error.message)}}};
 
+initVaultPasskey();
 initialize().catch(error=>{empty.textContent=error.message;empty.classList.add("show")});
